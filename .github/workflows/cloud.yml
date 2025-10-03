@@ -1,0 +1,17 @@
+name: Phone Cloud VPS Demo
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360  # maks 6 jam
+
+    steps:
+    - name: Install tools
+      run: |
+        sudo apt update
+        sudo apt install -y neofetch screen
+        neofetch
+        echo "GitHub VPS Ready! (Selama 6 jam)"
+        sleep 3600  # ini bikin 'AFK' selama 1 jam, ganti sesuai keperluan
